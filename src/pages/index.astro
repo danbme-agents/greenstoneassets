@@ -1,0 +1,143 @@
+---
+import Base from '../layouts/Base.astro';
+import OfferForm from '../components/OfferForm.astro';
+import StepsList from '../components/StepsList.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { company, offer, stats } from '../data/company';
+import { situations } from '../data/site';
+import { faqs } from '../data/content';
+
+const title = 'Sell Your Self-Storage Facility | Greenstone Ventures';
+const description = `Thinking about selling your self-storage facility? Greenstone Ventures buys storage facilities directly. Get a written offer ${offer.offerTiming}, with no broker fees.`;
+
+const properties = (await getCollection('properties')).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+const topFaqs = faqs.slice(0, 5);
+---
+
+<Base title={title} description={description}>
+  <!-- HERO -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white" id="get-offer">
+    <div class="container-site relative grid items-center gap-6 py-8 sm:gap-10 md:py-16 lg:grid-cols-[1.1fr_1fr]">
+      <div>
+        <p class="text-xs font-bold tracking-[0.18em] text-accent-400 uppercase sm:text-sm">Self-storage acquisitions</p>
+        <h1 class="mt-3 text-[2rem] leading-[1.1] !text-white sm:text-5xl lg:text-[3.4rem]">
+          Sell your self-storage facility <span class="text-accent-400">directly to an owner-operator</span>
+        </h1>
+        <p class="mt-4 max-w-xl text-base text-white/85 sm:mt-5 sm:text-lg">
+          Send us the address and get a written offer {offer.offerTiming}. No broker commission, no public listing,
+          and no obligation.
+        </p>
+        <ul class="mt-6 hidden max-w-xl gap-3 text-[15px] sm:grid sm:grid-cols-2">
+          {offer.points.map((p) => (
+            <li class="flex items-center gap-2">
+              <svg aria-hidden="true" class="size-5 shrink-0 text-accent-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z" clip-rule="evenodd"/></svg>
+              {p}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <OfferForm id="hero-offer" />
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section aria-label="Our track record" class="border-b border-line bg-white">
+    <dl class="container-site grid grid-cols-2 divide-line py-6 text-center md:grid-cols-4 md:divide-x">
+      {stats.map((s) => (
+        <div class="flex flex-col-reverse p-3">
+          <dt class="mt-1 text-xs font-semibold tracking-wide text-muted uppercase">{s.label}</dt>
+          <dd class="text-3xl font-extrabold text-navy-900">{s.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how-it-works" class="section bg-sand">
+    <div class="container-site">
+      <div class="text-center">
+        <p class="eyebrow">Simple and confidential</p>
+        <h2 class="mt-2 text-3xl sm:text-4xl">How selling your storage facility to us works</h2>
+      </div>
+      <div class="mt-12"><StepsList /></div>
+      <div class="mt-10 text-center">
+        <a href="#get-offer" class="btn-cta">Get My Offer</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SITUATIONS -->
+  <section class="section">
+    <div class="container-site">
+      <div class="text-center">
+        <p class="eyebrow">Situations we help with</p>
+        <h2 class="mx-auto mt-2 max-w-3xl text-3xl sm:text-4xl">Every storage owner’s reason for selling is different</h2>
+      </div>
+      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {situations.map((s) => (
+          <li>
+            <a href={s.href} class="flex h-full flex-col rounded-2xl border border-line p-5 transition hover:border-sky-500 hover:shadow-md">
+              <span class="flex size-11 items-center justify-center rounded-xl bg-sky-50 text-navy-700"><Icon name={s.icon} class="size-6" /></span>
+              <span class="mt-4 text-lg font-bold text-navy-900">{s.title}</span>
+              <span class="mt-1 text-[15px] text-muted">{s.blurb}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO PREVIEW -->
+  <section class="section bg-sky-50">
+    <div class="container-site">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p class="eyebrow">Our portfolio</p>
+          <h2 class="mt-2 text-3xl sm:text-4xl">Storage facilities we own and operate</h2>
+        </div>
+        <a href="/portfolio/" class="font-semibold text-navy-700 underline">See the full portfolio</a>
+      </div>
+      <ul class="mt-10 grid gap-6 md:grid-cols-3">
+        {properties.map((p) => (
+          <li class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5">
+            {p.data.photo && <Image src={p.data.photo} alt={p.data.photoAlt} widths={[400, 640]} sizes="(min-width: 768px) 33vw, 100vw" class="aspect-[4/3] w-full object-cover" loading="lazy" />}
+            <div class="p-5">
+              <p class="text-sm font-semibold text-sky-500 uppercase">{p.data.location}</p>
+              <h3 class="mt-1 text-xl">{p.data.name}</h3>
+              <p class="mt-1 text-[15px] text-muted">{p.data.size} · Acquired {p.data.acquired}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section">
+    <div class="container-site max-w-4xl text-center">
+      <p class="eyebrow">Who you’ll work with</p>
+      <h2 class="mt-2 text-3xl sm:text-4xl">Two founders who operate what they buy</h2>
+      <p class="mx-auto mt-4 max-w-2xl text-lg text-muted">
+        {company.partners.map((p) => p.name).join(' and ')} partnered in {company.partnershipYear} after hundreds of
+        residential deals between them. When you reach out, you talk to the people making the decision, and we explain
+        exactly how we arrived at our offer.
+      </p>
+      <a href="/about/" class="btn-outline mt-8">About Greenstone</a>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section bg-sand">
+    <div class="container-site max-w-3xl">
+      <h2 class="text-3xl sm:text-4xl">Questions storage owners ask</h2>
+      <div class="mt-8"><FaqList faqs={topFaqs} /></div>
+      <a href="/faq/" class="mt-6 inline-block font-semibold text-navy-700 underline">All questions</a>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

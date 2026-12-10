@@ -1,0 +1,7 @@
+# Every URL the old Hostinger site served (from its sitemap, 2026-12-04).
+# Each must return 200, or 301 to a page that returns 200. Lines ending in "gone" may 404.
+/
+/about
+/invest
+/portfolio
+/privacy-policy

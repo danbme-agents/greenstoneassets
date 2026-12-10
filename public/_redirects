@@ -1,0 +1,13 @@
+# Redirects from the old Hostinger site (Cloudflare _redirects format: from  to  status).
+# Every old URL must keep working: see scripts/old-urls.txt and `npm run test:old-urls`.
+
+# Old addresses had no trailing slash
+/about                     /about/            301
+/portfolio                 /portfolio/        301
+/privacy-policy            /privacy-policy/   301
+# Investor page removed (Dan, 2026-12-04): no investor fundraising on the site
+/invest                    /about/            301
+/invest/                   /about/            301
+# Short addresses for the seller page
+/sell                      /sell-your-storage-facility/  301
+/sell/                     /sell-your-storage-facility/  301

@@ -1,0 +1,97 @@
+---
+/** Main seller landing page (SEO target: "sell my self storage facility"). The form also appears on the homepage. */
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import OfferForm from '../components/OfferForm.astro';
+import StepsList from '../components/StepsList.astro';
+import FaqList from '../components/FaqList.astro';
+import { company, offer, stats } from '../data/company';
+import { situations } from '../data/site';
+
+const sellerFaqs = [
+  {
+    q: 'What do you need to make an offer?',
+    a: 'Start with the address, your name, and your phone number. To finalize, we usually ask about unit mix, occupancy, current rents, and recent income and expenses. Photos or a site visit help too.',
+  },
+  {
+    q: 'Can I sell if the facility is underperforming or needs repairs?',
+    a: 'Yes. Low occupancy, below-market rents, and deferred maintenance are exactly what we look for. We buy facilities as they are.',
+  },
+  {
+    q: 'What happens to my tenants?',
+    a: 'Tenants stay in place. We take over operations after closing, so your customers keep their units.',
+  },
+  {
+    q: 'Do I have to use a broker?',
+    a: 'No. You can sell directly to us with no broker commission. If you already have a broker, we’ll work with them.',
+  },
+];
+---
+
+<Base
+  title="Sell My Self-Storage Facility | Offer in 1 Week or Less"
+  description={`Sell your self-storage facility directly to Greenstone Ventures. Send the address and get a written offer ${offer.offerTiming}: no broker fees, no listing, no obligation.`}
+>
+  <PageHeader
+    cta={false}
+    eyebrow="For storage facility owners"
+    title="Sell your self-storage facility"
+    intro={`Send us the address, then your name and phone number. You’ll get a written offer ${offer.offerTiming}.`}
+    crumbs={[{ label: 'Sell Your Storage Facility' }]}
+  />
+
+  <section class="section" id="get-offer">
+    <div class="container-site grid items-start gap-10 lg:grid-cols-[1fr_440px]">
+      <div>
+        <h2 class="text-2xl sm:text-3xl">Why owners sell directly to us</h2>
+        <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+          {offer.points.map((p) => (
+            <li class="flex items-start gap-3 rounded-xl border border-line p-4">
+              <svg aria-hidden="true" class="mt-0.5 size-5 shrink-0 text-cta-600" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z" clip-rule="evenodd"/></svg>
+              <span class="font-semibold text-ink">{p}</span>
+            </li>
+          ))}
+        </ul>
+        <h2 class="mt-12 text-2xl sm:text-3xl">What we look for</h2>
+        <p class="mt-3 text-lg text-muted">
+          We buy self-storage facilities of many sizes, including small and rural facilities, drive-up and
+          climate-controlled units, facilities with room to expand, and ones that need work. Common reasons owners call us:
+        </p>
+        <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+          {situations.map((s) => <li><a href={s.href} class="font-semibold text-navy-700 underline">{s.title}</a></li>)}
+        </ul>
+      </div>
+      <div class="lg:sticky lg:top-28">
+        <OfferForm id="sell-offer" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand">
+    <div class="container-site">
+      <h2 class="text-center text-3xl sm:text-4xl">How it works</h2>
+      <div class="mt-12"><StepsList /></div>
+    </div>
+  </section>
+
+  <section aria-label="Our track record" class="border-y border-line bg-white">
+    <dl class="container-site grid grid-cols-2 py-8 text-center md:grid-cols-4">
+      {stats.map((s) => (
+        <div class="flex flex-col-reverse p-3">
+          <dt class="mt-1 text-xs font-semibold tracking-wide text-muted uppercase">{s.label}</dt>
+          <dd class="text-3xl font-extrabold text-navy-900">{s.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="section">
+    <div class="container-site max-w-3xl">
+      <h2 class="text-3xl sm:text-4xl">Common questions</h2>
+      <div class="mt-8"><FaqList faqs={sellerFaqs} schema /></div>
+      <p class="mt-8 text-lg text-muted">
+        Prefer to talk first? Call <a href={company.phone.href} class="font-semibold text-navy-700 underline" data-track="phone-click">{company.phone.display}</a>.
+      </p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { faqs } from '../data/content';
+import { company } from '../data/company';
+---
+
+<Base
+  title="FAQ | Selling a Self-Storage Facility to Greenstone"
+  description="Answers for storage facility owners: how fast you get an offer, what information we need, how we price, broker fees, confidentiality, and where we buy."
+>
+  <PageHeader title="Frequently asked questions" intro="What storage facility owners ask before selling to us." crumbs={[{ label: 'FAQ' }]} />
+  <section class="section">
+    <div class="container-site max-w-3xl">
+      <FaqList faqs={faqs} schema />
+      <p class="mt-8 text-lg text-muted">
+        Still have questions? Call <a href={company.phone.href} class="font-semibold text-navy-700 underline" data-track="phone-click">{company.phone.display}</a>
+        or email <a href={`mailto:${company.email}`} class="font-semibold text-navy-700 underline">{company.email}</a>.
+      </p>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

@@ -1,0 +1,23 @@
+{
+  // Cloudflare Worker: serves the static site from ./dist and handles /api/* routes.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "greenstoneassets",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Only /api/* runs the Worker; everything else is a static file (free).
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true },
+  // Lead backup log. Cloudflare creates the database on the first deploy (no ID needed).
+  "d1_databases": [{ "binding": "LEADS_DB", "database_name": "greenstoneassets-leads" }],
+  // Retry leads that could not be emailed right away.
+  "triggers": { "crons": ["*/15 * * * *"] },
+  // At most 5 form submissions per visitor IP per minute (spam protection).
+  "ratelimits": [{ "name": "LEAD_RATE_LIMIT", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }]
+  // Secrets (set with `wrangler secret put NAME`, never committed):
+  //   (none yet). Lead email: see docs/decisions.md "Lead email setup" (send_email binding added at launch).
+}
