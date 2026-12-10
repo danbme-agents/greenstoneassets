@@ -14,6 +14,7 @@
 | 2026-12-10 | Offer form: address first, then name + phone (+ optional email, consent); promise "offer in 1 week or less". Main SEO page: /sell-your-storage-facility/. |
 | 2026-12-10 | Situation pages for storage owners (retiring, inherited, low occupancy, deferred maintenance, tired of managing, loan maturing, partners want out). Business guidance only; no state-law claims. |
 | 2026-12-10 | Colors from the logo: deep green + stone neutrals. |
+| 2026-12-10 | Confirmed by Dan: 2018 deal = Geneva Mini Storage (Geneva, NY); Caledonia Mini Storage is in Caledonia, NY; "tenants stay in place" and "no broker commission when you sell to us" OK; (585) 364-2161 accepts texts (Text buttons on). |
 
 ## Lead email setup (at launch, needs the domain on Cloudflare)
 1. Cloudflare → greenstoneassets.com → Email → Email Routing: enable it for a **subdomain** (e.g. `mail.greenstoneassets.com`) so the main domain's Google Workspace MX records are untouched.
@@ -23,8 +24,6 @@ Until then, leads are saved in D1 (status "pending") and the cron sends them onc
 
 ## Open (confirm in the content sign-off)
 - Stats: 1,000+ storage units, 22+ years combined experience (from the old site); 6 facilities, 3 states (from the portfolio).
-- Portfolio: the unnamed 2018 deal is listed as Geneva Mini Storage (Geneva, NY); Caledonia, NY location inferred from the name. Capstone photo is low resolution.
-- Offer points: "Tenants stay in place", "We buy as-is", "No broker commission when you sell to us".
+- Capstone photo is low resolution. Dan asked to use the sale listing's photo; held until the listing broker gives written permission (copyright).
 - Consent wording on the form (calls and texts from Greenstone Ventures LLC).
-- Phone (585) 364-2161: texts? (Text buttons hidden until confirmed.)
 - Analytics: create a GA4 property if wanted.

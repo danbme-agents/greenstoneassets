@@ -55,8 +55,8 @@ export const company = {
   phone: {
     display: '(585) 364-2161',
     href: 'tel:+15853642161',
-    /** Texts not confirmed: null hides the Text buttons. */
-    smsHref: null as string | null,
+    /** Number accepts texts (confirmed by Dan 2026-12-10). null = calls only. */
+    smsHref: 'sms:+15853642161' as string | null,
     e164: '+15853642161',
   },
   /** Inquiries go here (Dan, 2026-12-10). */
