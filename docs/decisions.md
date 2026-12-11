@@ -6,7 +6,8 @@
 - [x] Pushed to GitHub; preview live at https://greenstoneassets.danbme.workers.dev (2026-12-10): 15 pages 200, 5 old URLs OK, noindex.
 - [x] DNS moved from Hostinger to Cloudflare 2026-12-11 (registry NS dion/julissa.ns.cloudflare.com; registrar GoDaddy). Copied: 5 Google MX, SPF, DMARC, google._domainkey DKIM; A/AAAA/www left DNS-only to Hostinger until launch.
 - [x] LAUNCHED 2026-12-11 on https://greenstoneassets.com (Worker custom domains + www→root rule). Live check: 15 pages and 5 old URLs OK, indexable, Google MX intact.
-- [ ] Lead email (Email Sending onboarding + verified destination), Search Console sitemap, cancel Hostinger.
+- [x] Lead email: Dan onboarded Email Sending and verified storagewithdan@gmail.com (2026-12-11); send_email binding + vars in wrangler.jsonc.
+- [ ] Search Console sitemap, cancel Hostinger.
 
 ## Decided
 | Date | Decision |
