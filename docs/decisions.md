@@ -5,7 +5,8 @@
 - [x] Pages: Home (with offer form), Sell Your Storage Facility, Portfolio (6 facilities), 7 situation pages, About, FAQ, Contact, Privacy, Thanks. Old URLs redirect (5 pass).
 - [x] Pushed to GitHub; preview live at https://greenstoneassets.danbme.workers.dev (2026-12-10): 15 pages 200, 5 old URLs OK, noindex.
 - [x] DNS moved from Hostinger to Cloudflare 2026-12-11 (registry NS dion/julissa.ns.cloudflare.com; registrar GoDaddy). Copied: 5 Google MX, SPF, DMARC, google._domainkey DKIM; A/AAAA/www left DNS-only to Hostinger until launch.
-- [ ] Launch (connect domain to Worker, www rule, lead email), Search Console, cancel Hostinger.
+- [x] LAUNCHED 2026-12-11 on https://greenstoneassets.com (Worker custom domains + www→root rule). Live check: 15 pages and 5 old URLs OK, indexable, Google MX intact.
+- [ ] Lead email (Email Sending onboarding + verified destination), Search Console sitemap, cancel Hostinger.
 
 ## Decided
 | Date | Decision |
@@ -18,10 +19,11 @@
 | 2026-12-10 | Colors from the logo: deep green + stone neutrals. |
 | 2026-12-10 | Confirmed by Dan: 2018 deal = Geneva Mini Storage (Geneva, NY); Caledonia Mini Storage is in Caledonia, NY; "tenants stay in place" and "no broker commission when you sell to us" OK; (585) 364-2161 accepts texts (Text buttons on). |
 
-## Lead email setup (at launch, needs the domain on Cloudflare)
-1. Cloudflare → greenstoneassets.com → Email → Email Routing: enable it for a **subdomain** (e.g. `mail.greenstoneassets.com`) so the main domain's Google Workspace MX records are untouched.
-2. Add storagewithdan@gmail.com as a destination address and click the verification link Cloudflare emails.
-3. Add to wrangler.jsonc: `"send_email": [{ "name": "SEND_EMAIL", "destination_address": "storagewithdan@gmail.com" }]` and vars `LEAD_EMAIL_FROM` (e.g. leads@mail.greenstoneassets.com), `LEAD_EMAIL_TO`.
+## Lead email setup (Cloudflare Email Service docs, checked 2026-12-11)
+- Use **Email Sending** (beta, Free plan OK): onboard the sending subdomain `mail.greenstoneassets.com`. Cloudflare adds MX/SPF/DKIM on `cf-bounce.mail.greenstoneassets.com` only; apex Google MX untouched. Existing apex DMARC stays.
+- Do **not** enable Email Routing on the apex: it requires removing the Google Workspace MX (error 2008 otherwise).
+- Free plan sends only to verified destination addresses: add and verify storagewithdan@gmail.com (Email → Destination addresses).
+- Then add to wrangler.jsonc: `"send_email": [{ "name": "SEND_EMAIL", "destination_address": "storagewithdan@gmail.com" }]` and vars `LEAD_EMAIL_FROM` = leads@mail.greenstoneassets.com, `LEAD_EMAIL_TO` = storagewithdan@gmail.com.
 Until then, leads are saved in D1 (status "pending") and the cron sends them once email works. /api/status/ shows `emailReady` and counts.
 
 ## Open (confirm in the content sign-off)
