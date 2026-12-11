@@ -3,7 +3,9 @@
 ## Progress
 - [x] Project created from the iBuy585 build (2026-12-10).
 - [x] Pages: Home (with offer form), Sell Your Storage Facility, Portfolio (6 facilities), 7 situation pages, About, FAQ, Contact, Privacy, Thanks. Old URLs redirect (5 pass).
-- [ ] GitHub push, Cloudflare Worker + preview, content sign-off, lead email setup, launch.
+- [x] Pushed to GitHub; preview live at https://greenstoneassets.danbme.workers.dev (2026-12-10): 15 pages 200, 5 old URLs OK, noindex.
+- [x] DNS moved from Hostinger to Cloudflare 2026-12-11 (registry NS dion/julissa.ns.cloudflare.com; registrar GoDaddy). Copied: 5 Google MX, SPF, DMARC, google._domainkey DKIM; A/AAAA/www left DNS-only to Hostinger until launch.
+- [ ] Launch (connect domain to Worker, www rule, lead email), Search Console, cancel Hostinger.
 
 ## Decided
 | Date | Decision |
