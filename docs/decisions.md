@@ -7,7 +7,7 @@
 - [x] DNS moved from Hostinger to Cloudflare 2026-12-11 (registry NS dion/julissa.ns.cloudflare.com; registrar GoDaddy). Copied: 5 Google MX, SPF, DMARC, google._domainkey DKIM; A/AAAA/www left DNS-only to Hostinger until launch.
 - [x] LAUNCHED 2026-12-11 on https://greenstoneassets.com (Worker custom domains + www→root rule). Live check: 15 pages and 5 old URLs OK, indexable, Google MX intact.
 - [x] Lead email: Dan onboarded Email Sending and verified storagewithdan@gmail.com (2026-12-11); send_email binding + vars in wrangler.jsonc.
-- [x] Sitemap submitted in Search Console (Domain property greenstoneassets.com), 2026-12-11. Test lead emailed (status sent).
+- [x] Sitemap submitted in Search Console (Domain property greenstoneassets.com), 2026-12-11. Lead email confirmed working: Dan received test 2 at storagewithdan@gmail.com (2026-12-11).
 - [ ] Cancel Hostinger after a few days.
 
 ## Decided
