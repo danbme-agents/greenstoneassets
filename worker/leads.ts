@@ -1,21 +1,20 @@
 /**
  * Lead delivery: every valid lead is saved to the D1 backup table first, then emailed to the team
- * (Cloudflare Email Routing "send_email" binding). If email isn't set up yet or fails, the lead stays
+ * (Cloudflare Email Sending "send_email" binding, structured send()). If email isn't set up yet or fails, the lead stays
  * "pending" and the cron trigger (wrangler.jsonc, every 15 minutes) retries it, so a lead is never lost.
  *
  * Look at the backup in the Cloudflare dashboard: Storage & Databases → D1 → greenstoneassets-leads
  * → Console:  SELECT received_at, status, payload FROM leads ORDER BY received_at DESC LIMIT 20;
  */
-import { EmailMessage } from 'cloudflare:email';
 import type { LeadInput } from './validate.ts';
 
 export interface LeadsEnv {
   LEADS_DB?: D1Database;
   /** Email Routing binding; its allowed destination is set in wrangler.jsonc. */
   SEND_EMAIL?: SendEmail;
-  /** Sender address on a domain/subdomain with Email Routing enabled, e.g. leads@mail.greenstoneassets.com. */
+  /** Sender address on the domain onboarded to Cloudflare Email Sending, e.g. leads@greenstoneassets.com. */
   LEAD_EMAIL_FROM?: string;
-  /** Where leads are sent (must be a verified Email Routing destination). */
+  /** Where leads are sent (must be a verified destination address on the Free plan). */
   LEAD_EMAIL_TO?: string;
 }
 
@@ -50,32 +49,22 @@ export function leadEmailText(lead: StoredLead): string {
   ].join('\n');
 }
 
-/** Builds a minimal RFC 5322 message (plain text, UTF-8). */
-export function buildRawEmail(from: string, to: string, lead: StoredLead, messageId: string): string {
-  const subject = `New storage lead: ${lead.address}`.replace(/[\r\n]+/g, ' ').slice(0, 150);
-  const encodedSubject = `=?UTF-8?B?${btoa(String.fromCharCode(...new TextEncoder().encode(subject)))}?=`;
-  return [
-    `From: Greenstone Website <${from}>`,
-    `To: ${to}`,
-    ...(lead.email ? [`Reply-To: ${lead.email}`] : []),
-    `Subject: ${encodedSubject}`,
-    `Date: ${new Date().toUTCString()}`,
-    `Message-ID: <${messageId}@${from.split('@')[1]}>`,
-    'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=utf-8',
-    'Content-Transfer-Encoding: 8bit',
-    '',
-    leadEmailText(lead),
-  ].join('\r\n');
-}
+/** Email subject for a lead (no line breaks, limited length). */
+export const leadEmailSubject = (lead: StoredLead) => `New storage lead: ${lead.address}`.replace(/[\r\n]+/g, ' ').slice(0, 150);
 
 type SendResult = { ok: true } | { ok: false; error: string };
 
 async function sendLeadEmail(env: LeadsEnv, lead: StoredLead, id: string): Promise<SendResult> {
   if (!env.SEND_EMAIL || !env.LEAD_EMAIL_FROM || !env.LEAD_EMAIL_TO) return { ok: false, error: 'email_not_configured' };
   try {
-    const raw = buildRawEmail(env.LEAD_EMAIL_FROM, env.LEAD_EMAIL_TO, lead, id);
-    await env.SEND_EMAIL.send(new EmailMessage(env.LEAD_EMAIL_FROM, env.LEAD_EMAIL_TO, raw));
+    const result = await env.SEND_EMAIL.send({
+      from: { name: 'Greenstone Website', email: env.LEAD_EMAIL_FROM },
+      to: env.LEAD_EMAIL_TO,
+      ...(lead.email ? { replyTo: lead.email } : {}),
+      subject: leadEmailSubject(lead),
+      text: leadEmailText(lead),
+    });
+    console.log('Lead email sent', id, result?.messageId);
     return { ok: true };
   } catch (err) {
     return { ok: false, error: String(err).slice(0, 300) };

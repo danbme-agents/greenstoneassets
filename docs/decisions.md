@@ -22,10 +22,10 @@
 | 2026-12-10 | Confirmed by Dan: 2018 deal = Geneva Mini Storage (Geneva, NY); Caledonia Mini Storage is in Caledonia, NY; "tenants stay in place" and "no broker commission when you sell to us" OK; (585) 364-2161 accepts texts (Text buttons on). |
 
 ## Lead email setup (Cloudflare Email Service docs, checked 2026-12-11)
-- Use **Email Sending** (beta, Free plan OK): onboard the sending subdomain `mail.greenstoneassets.com`. Cloudflare adds MX/SPF/DKIM on `cf-bounce.mail.greenstoneassets.com` only; apex Google MX untouched. Existing apex DMARC stays.
+- Use **Email Sending** (beta, Free plan OK). Dan onboarded the apex `greenstoneassets.com` for sending (records on `cf-bounce.greenstoneassets.com`); apex Google MX untouched. Sender: leads@greenstoneassets.com. 2026-12-11: first test with sender @mail.greenstoneassets.com (not onboarded) never arrived; switched sender + structured send().
 - Do **not** enable Email Routing on the apex: it requires removing the Google Workspace MX (error 2008 otherwise).
 - Free plan sends only to verified destination addresses: add and verify storagewithdan@gmail.com (Email → Destination addresses).
-- Then add to wrangler.jsonc: `"send_email": [{ "name": "SEND_EMAIL", "destination_address": "storagewithdan@gmail.com" }]` and vars `LEAD_EMAIL_FROM` = leads@mail.greenstoneassets.com, `LEAD_EMAIL_TO` = storagewithdan@gmail.com.
+- Then add to wrangler.jsonc: `"send_email": [{ "name": "SEND_EMAIL", "destination_address": "storagewithdan@gmail.com" }]` and vars `LEAD_EMAIL_FROM` = leads@greenstoneassets.com, `LEAD_EMAIL_TO` = storagewithdan@gmail.com.
 Until then, leads are saved in D1 (status "pending") and the cron sends them once email works. /api/status/ shows `emailReady` and counts.
 
 ## Open (confirm in the content sign-off)

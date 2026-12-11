@@ -18,10 +18,10 @@
   "triggers": { "crons": ["*/15 * * * *"] },
   // At most 5 form submissions per visitor IP per minute (spam protection).
   "ratelimits": [{ "name": "LEAD_RATE_LIMIT", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }],
-  // Lead emails via Cloudflare Email Sending (sending domain mail.greenstoneassets.com; destination verified).
+  // Lead emails via Cloudflare Email Sending (sending domain greenstoneassets.com onboarded by Dan; destination verified).
   "send_email": [{ "name": "SEND_EMAIL", "destination_address": "storagewithdan@gmail.com" }],
   "vars": {
-    "LEAD_EMAIL_FROM": "leads@mail.greenstoneassets.com",
+    "LEAD_EMAIL_FROM": "leads@greenstoneassets.com",
     "LEAD_EMAIL_TO": "storagewithdan@gmail.com"
   }
   // Secrets: none.

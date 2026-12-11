@@ -14,7 +14,7 @@ Replacing a Hostinger Website Builder site. Primary goal: storage facility owner
 - Astro 7 (static output) + TypeScript + Tailwind CSS 4 (`src/styles/global.css` holds design tokens).
 - Cloudflare Workers: static files from `dist/`, plus `worker/index.ts` for `/api/*` only.
 - Company facts live in `src/data/company.ts`; portfolio in `src/content/properties/`; owner situations in `src/content/situations/`.
-- Leads: `/api/lead` → D1 backup → email to storagewithdan@gmail.com via Cloudflare Email Routing (`send_email` binding, set up at launch; see docs/decisions.md).
+- Leads: `/api/lead` → D1 backup → email to storagewithdan@gmail.com via Cloudflare Email Sending (`send_email` binding, sender leads@greenstoneassets.com; see docs/decisions.md). Never enable Email Routing on the apex: it would replace the Google Workspace MX.
 
 ## Commands
 - `npm run dev` — Astro dev server (no `/api` routes).
