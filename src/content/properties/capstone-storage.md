@@ -4,7 +4,7 @@ location: "Sumter, SC"
 acquired: "2023"
 size: "11,950 sq ft"
 photo: ../../assets/properties/capstone-storage.jpg
-photoAlt: "Capstone Storage buildings in Sumter, South Carolina"
+photoAlt: "Aerial view of a Capstone Storage building with blue unit doors in Sumter, South Carolina"
 figures:
   - label: "Purchase price"
     value: "$400,000"

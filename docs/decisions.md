@@ -8,7 +8,7 @@
 - [x] LAUNCHED 2026-12-11 on https://greenstoneassets.com (Worker custom domains + www→root rule). Live check: 15 pages and 5 old URLs OK, indexable, Google MX intact.
 - [x] Lead email: Dan onboarded Email Sending and verified storagewithdan@gmail.com (2026-12-11); send_email binding + vars in wrangler.jsonc.
 - [x] Sitemap submitted in Search Console (Domain property greenstoneassets.com), 2026-12-11. Test lead emailed (status sent).
-- [ ] Cancel Hostinger after a few days; Capstone photo once the listing broker gives permission.
+- [ ] Cancel Hostinger after a few days.
 
 ## Decided
 | Date | Decision |
@@ -30,6 +30,6 @@ Until then, leads are saved in D1 (status "pending") and the cron sends them onc
 
 ## Open (confirm in the content sign-off)
 - Stats: 1,000+ storage units, 22+ years combined experience (from the old site); 6 facilities, 3 states (from the portfolio).
-- Capstone photo is low resolution. Dan asked to use the sale listing's photo; held until the listing broker gives written permission (copyright).
+- Capstone photo: from the 2025 sale listing (Radius+, SVN | Wilson Commercial Group), used at Dan's instruction (2026-12-11: "you can use the capstone photo").
 - Consent wording on the form (calls and texts from Greenstone Ventures LLC).
 - Analytics: create a GA4 property if wanted.
